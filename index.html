@@ -4,226 +4,276 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#3fb488">
+<meta name="theme-color" content="#14325c">
 <title>รายงาน DCIRs · สุพรรณบุรี</title>
-<meta name="description" content="แบบฟอร์มรายงานเหตุการณ์สำคัญ DCIRs สำหรับปลัดกระทรวงสาธารณสุข กรอกแล้วคัดลอกส่งไลน์ บันทึกเป็นรูป หรือพิมพ์ได้ทันที">
+<meta name="description" content="แบบฟอร์มรายงานเหตุการณ์สำคัญ DCIRs สำหรับปลัดกระทรวงสาธารณสุข กรอกทีละขั้น แล้วคัดลอกส่งไลน์ บันทึกเป็นรูป หรือพิมพ์ได้ทันที">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--p:#0f8a5f;--p-d:#0b6b49;--ar:15,138,95;--grad:linear-gradient(135deg,#5fd3a0 0%,#16a571 50%,#0b7a55 100%);--text:#0b2a1f;--text2:#284c3f;--muted:#527565;--faint:#88a99a;--line:rgba(255,255,255,.9);--ctl:rgba(176,220,199,.95);--surface:rgba(255,255,255,.62);--red:#d92d20;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{color-scheme:light;--bg:#eef1f5;--paper:#fff;--line:#d5dbe3;--line2:#e7ebf0;--ctl:#c3cbd6;--ink:#1a2433;--ink2:#3d4a5c;--mut:#6b7788;--navy:#14325c;--navy2:#1f4a85;--tint:#eef3fa;--gold:#b8901f;--red:#c0362c;--ok:#1f7a4d;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:radial-gradient(700px 520px at 50% 6%,#3fb488 0%,rgba(63,180,136,0) 70%),radial-gradient(600px 500px at 100% 100%,#2a9d8f 0%,rgba(42,157,143,0) 70%),radial-gradient(560px 480px at 0% 100%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#8fd6b5 0%,#b5e5cf 55%,#dff3ea 100%) fixed #b5e5cf;min-height:100%}
-body{margin:0;color:var(--text);font:16px/1.55 'IBM Plex Sans Thai','Leelawadee UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
-.blobs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.blobs i{position:absolute;border-radius:50%;opacity:.7}
-.blobs i:nth-child(1){width:520px;height:520px;left:-160px;top:-140px;background:radial-gradient(circle,#2fae7e 0%,rgba(47,174,126,0) 68%)}
-.blobs i:nth-child(2){width:460px;height:460px;right:-140px;top:28%;background:radial-gradient(circle,#2a9d8f 0%,rgba(42,157,143,0) 68%)}
-.blobs i:nth-child(3){width:420px;height:420px;left:18%;bottom:-160px;background:radial-gradient(circle,#c6f0dc 0%,rgba(198,240,220,0) 68%)}
-.blobs i:nth-child(4){width:360px;height:360px;right:12%;bottom:4%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 68%)}
-.blobs i:nth-child(5){width:320px;height:320px;left:46%;top:6%;background:radial-gradient(circle,#8fe0c0 0%,rgba(143,224,192,0) 68%)}
-@media(min-width:900px) and (prefers-reduced-motion:no-preference){.blobs i{animation:drift 22s ease-in-out infinite alternate}.blobs i:nth-child(2){animation-duration:28s}.blobs i:nth-child(3){animation-duration:19s}.blobs i:nth-child(4){animation-duration:25s}.blobs i:nth-child(5){animation-duration:30s}}
-@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,'Leelawadee UI',Tahoma,sans-serif;overflow-x:clip}
 
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.5);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border-bottom:1px solid var(--line)}
-.top .in{max-width:1120px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;flex:none;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 16px rgba(var(--ar),.35);animation:pop .6s var(--spring) both}
-.brand b{display:block;font-size:17px;line-height:1.2}
-.brand small{display:block;font-size:13px;color:var(--muted)}
-.pill{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--p-d);background:rgba(255,255,255,.8);border:1px solid var(--ctl);border-radius:999px;padding:4px 12px}
-.prog{height:3px;background:rgba(var(--ar),.12)}
-.prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:0 3px 3px 0;transition:width .6s var(--spring)}
+.hd{position:sticky;top:0;z-index:30;background:var(--paper);border-top:5px solid var(--navy);box-shadow:inset 0 2px 0 var(--gold),0 1px 0 var(--line),0 4px 14px rgba(20,50,92,.06)}
+.hd .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px max(16px,env(safe-area-inset-left)) 12px max(16px,env(safe-area-inset-right))}
+.seal{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--navy);color:var(--navy);display:grid;place-items:center;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px var(--gold)}
+.ttl b{display:block;font-size:19px;font-weight:700;color:var(--navy);line-height:1.25}
+.ttl small{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+.clock{margin-left:auto;flex:none;text-align:right;font-size:14px;color:var(--ink2);line-height:1.35}
+.clock b{display:block;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.clock{display:none}.ttl b{font-size:18px}.ttl small{font-size:13px}.seal{width:38px;height:38px}}
+.bars{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:0 16px 10px;max-width:1180px;margin:0 auto}
+.bars i{height:4px;border-radius:2px;background:var(--line2);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.bars i.d::after{transform:scaleX(1)}
 
-main{max-width:1120px;margin:0 auto;padding:22px 16px 130px;display:grid;gap:22px}
-@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:28px 24px 130px}.pv{position:sticky;top:84px;align-self:start}}
-h1{font-size:clamp(27px,4vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;animation:rise .55s var(--ease) both}
-.lead{margin:0 0 10px;color:var(--text2);font-size:15px;animation:rise .55s .05s var(--ease) both}
-.lock{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:16px;animation:rise .55s .1s var(--ease) both}
-.card{background:var(--surface);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:14px;box-shadow:0 14px 40px rgba(16,92,64,.14),inset 0 1px 0 #fff;animation:rise .55s var(--ease) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}}
-@keyframes pop{from{transform:scale(0)}}
-.sect{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:14px}
-.num{width:28px;height:28px;flex:none;border-radius:50%;background:rgba(var(--ar),.14);color:var(--p-d);display:grid;place-items:center;font-size:14px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
-.full{grid-column:1/-1}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text2);font-weight:500}
-.hint{font-size:13px;color:var(--muted);font-weight:400;min-height:1em}
-input,select,textarea{font-family:inherit;font-size:16px;color:var(--text);width:100%;height:48px;border:1px solid var(--ctl);border-radius:14px;padding:0 14px;background:rgba(255,255,255,.82);transition:border-color .2s,box-shadow .2s,background-color .2s}
-textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.55}
-select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);background-color:#fff;box-shadow:0 0 0 4px rgba(var(--ar),.18)}
-::placeholder{color:#93b5a6}
+.app{max-width:1180px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:24px}
+.rail{display:none}
+@media(min-width:960px){
+  .bars{display:none}
+  .app{grid-template-columns:260px minmax(0,1fr);padding-top:30px}
+  .rail{display:block;position:sticky;top:104px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 10px}
+  .rh{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px 8px}
+  .rail ol{list-style:none;margin:0;padding:0;position:relative}
+  .rail ol::before{content:"";position:absolute;left:23px;top:18px;bottom:18px;width:1.5px;background:var(--line)}
+  .rail li button{position:relative;display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--ink2);font:inherit;font-size:16px;padding:6px 8px;cursor:pointer;text-align:left;border-radius:8px;transition:background .2s,color .2s}
+  .rail li button:hover{background:#f5f7fa}
+  .rail .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ctl);font-weight:600;font-size:14px;color:var(--mut);transition:all .35s var(--spring)}
+  .rail li.d .n{background:var(--ok);border-color:var(--ok);color:#fff}
+  .rail li.on button{background:var(--tint);color:var(--navy);font-weight:600}
+  .rail li.on .n{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.1)}
+}
 
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.5);border:1px solid var(--ctl);border-radius:999px;padding:4px;margin-bottom:14px}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;box-shadow:0 4px 12px rgba(16,92,64,.14);transition:transform .45s var(--spring)}
-.seg button{position:relative;z-index:1;background:none;border:0;min-height:42px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px}
-.seg button[aria-selected=true]{color:var(--p-d)}
-.seg button:focus-visible{outline:3px solid rgba(var(--ar),.5)}
-.bd{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(var(--ar),.14);color:var(--p-d);font-size:13px;display:inline-grid;place-items:center}
-.bd.red{background:#ef4444;color:#fff;box-shadow:0 0 0 2px #fff}
-.ct{display:grid;grid-template-columns:minmax(0,1.55fr) repeat(3,minmax(0,.8fr));gap:8px;align-items:center;animation:rise .4s var(--ease) both}
-.ct[hidden]{display:none}
-.ct .hd{font-size:13px;color:var(--muted);text-align:center;font-weight:500}
-.ct .lb{font-size:15px;color:var(--text2)}
-.ct .sub{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px;padding-top:10px;border-top:1px dashed var(--ctl)}
-.ct input{text-align:center;padding:0 4px;height:44px}
-.ct output{text-align:center;font-weight:700;font-size:19px;color:var(--p-d);font-variant-numeric:tabular-nums}
-.ct output.dead{color:var(--red)}
-.ct .refer input{margin-top:4px;text-align:left;padding:0 10px;font-size:15px;height:40px}
-.pop{animation:bump .45s var(--spring)}
-@keyframes bump{40%{transform:scale(1.45)}}
-.warn{grid-column:1/-1;color:#b42318;background:#fdeaea;border-radius:12px;padding:8px 12px;font-size:13px;margin:6px 0 0;animation:rise .35s var(--ease) both}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px clamp(18px,4vw,40px);box-shadow:0 6px 24px rgba(20,50,92,.06);min-height:60vh}
+@media(max-width:600px){.app{padding:14px 10px 30px}.stage{padding:20px 16px;border-radius:10px}}
+.step{display:none}
+.step.on{display:block;animation:inR .45s var(--ease) both}
+.step.on.bk{animation-name:inL}
+@keyframes inR{from{opacity:0;transform:translateX(24px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
+.kick{color:var(--gold);font-size:14px;font-weight:600;margin:0 0 2px}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;color:var(--navy);margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px;font-size:16px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.fld{display:block;margin-bottom:18px}
+.fld>span{display:block;font-size:15px;color:var(--ink2);font-weight:600;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--ctl);border-radius:8px;padding:0 14px;height:50px;transition:border-color .2s,box-shadow .2s}
+textarea{height:auto;min-height:140px;padding:12px 14px;resize:vertical;line-height:1.6}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b7788' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 3px rgba(31,74,133,.15)}
+input.big{height:56px;font-size:19px}
+::placeholder{color:#9aa5b3}
+.hint{display:block;font-size:14px;color:var(--navy2);margin-top:4px;min-height:1em}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ctl);background:#f7f9fb;color:var(--navy);font:inherit;font-size:16px;font-weight:600;cursor:pointer;margin:0 8px 10px 0;transition:transform .2s var(--spring),border-color .2s,background .2s}
+.chip:hover{border-color:var(--navy2);background:var(--tint)}
+.chip:active{transform:scale(.96)}
+
+.grp{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 58px;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line2)}
+.row:last-of-type{border-bottom:0}
+.row .lb{grid-column:1/-1;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.row.det .lb{font-weight:400;color:var(--ink2);font-size:16px}
+.row .lb input{height:42px;font-size:15px;max-width:260px}
+.row.hdr{display:none}
+@media(min-width:700px){.row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 64px;align-items:center}.row .lb{grid-column:auto}.row.hdr{display:grid;padding:10px 0 4px}.row.hdr .cap{font-weight:600;margin:0}.row:not(.hdr) .cap{display:none}}
+.cap{display:block;font-size:13px;color:var(--mut);margin-bottom:3px;text-align:center}
+.stp{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;background:#fff;border:1px solid var(--ctl);border-radius:8px;overflow:hidden}
+.stp button{height:44px;border:0;background:none;color:var(--navy);font:inherit;font-size:21px;cursor:pointer;transition:background .15s}
+.stp button:hover{background:var(--tint)}
+.stp button:active{background:#dbe6f5}
+.stp input{height:44px;border:0;border-radius:0;background:none;text-align:center;font-size:18px;font-weight:600;padding:0;-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stp input:focus{box-shadow:none;background:#f5f8fc}
+.tot{text-align:center}
+.tot output{display:inline-block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.tot output.red{color:var(--red)}
+.flip{animation:flip .4s var(--spring)}
+@keyframes flip{from{transform:translateY(-50%);opacity:0}}
+.mini{font-size:14px;color:var(--mut);margin:14px 0 2px;font-weight:600}
+.warn{background:#fdf0ef;border:1px solid #f0c4c0;color:#8f241c;border-radius:8px;padding:10px 14px;font-size:15px;margin-top:12px;animation:inR .35s var(--ease)}
 .warn[hidden]{display:none}
-.sub2{font-size:15px;font-weight:600;color:var(--text2);margin:18px 0 6px;display:block}
 
-.btn{position:relative;overflow:hidden;height:50px;border:0;border-radius:15px;background:var(--grad);color:#fff;font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer;box-shadow:0 10px 26px rgba(var(--ar),.35),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .18s var(--spring),filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:active{transform:scale(.95)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.btn-o{background:rgba(255,255,255,.85);color:var(--p-d);box-shadow:0 4px 14px rgba(16,92,64,.1);border:1px solid var(--ctl)}
+.nav{display:flex;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line2);align-items:center}
+.btn{position:relative;overflow:hidden;height:50px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:600;padding:0 24px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 12px rgba(20,50,92,.18);transition:transform .18s var(--spring),background .2s}
+.btn:hover{background:var(--navy2)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,.chip:focus-visible,.stp button:focus-visible,.rail button:focus-visible,.link:focus-visible{outline:3px solid rgba(184,144,31,.65);outline-offset:2px}
+.btn.g{background:#fff;color:var(--navy);border:1px solid var(--ctl);box-shadow:none}
+.btn.g:hover{background:#f3f6fa}
+.sp{flex:1}
 .btn svg{flex:none}
-.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
-.btn-o .rip{background:rgba(var(--ar),.18)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
+.btn.g .rip{background:rgba(20,50,92,.12)}
 @keyframes rip{to{transform:scale(1);opacity:0}}
-.link{background:none;border:0;font:inherit;font-size:15px;color:var(--p-d);cursor:pointer;padding:10px 4px;min-height:44px}
+.kbd{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.kbd,.sp{display:none}.nav{position:sticky;bottom:0;background:#fff;margin:22px -16px -20px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-radius:0 0 10px 10px}.nav .btn{flex:1}}
 
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.55);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));animation:up .6s .2s var(--spring) both}
-.bar .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
-@media(max-width:420px){.bar .in{grid-template-columns:1fr 1fr}.bar .in .btn:first-child{grid-column:1/-1}}
-@keyframes up{from{transform:translateY(100%)}}
-
-.pv .card{padding:16px}
-.pvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
-.pvh small{font-size:13px;color:var(--muted)}
-.paper{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(16,92,64,.14)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:40px;font-weight:700;line-height:1.05;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:15px}
+.stat.r{border-top-color:var(--red)}.stat.r b{color:var(--red)}
+.stat.a{border-top-color:var(--gold)}.stat.a b{color:#8a6a10}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.acts .btn{white-space:nowrap;padding:0 12px}
+@media(max-width:600px){.stats{gap:8px}.stat{padding:10px 12px}.stat b{font-size:30px}.stat span{font-size:13px}.acts{grid-template-columns:1fr 1fr}.acts .btn:first-child{grid-column:1/-1}}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(20,50,92,.08)}
 .sheet{width:760px;background:#fff;color:#000;padding:26px 32px;font:15px/1.5 Sarabun,Tahoma,sans-serif}
 .sheet .t{text-align:center;font-weight:700;font-size:17px}
 .sheet .c{text-align:center}
 .sheet table{width:100%;border-collapse:collapse;margin-top:10px}
 .sheet td,.sheet th{border:1px solid #000;padding:4px 8px;vertical-align:top;text-align:left}
-.sheet th{background:#e9f1ec}
+.sheet th{background:#eeeeee}
 .sheet .n{text-align:center;width:72px}
 .sheet .k{font-weight:700;width:200px}
 .sheet .ind{padding-left:26px}
-.sheet .sb{font-style:italic;background:#f6f8f7}
+.sheet .sb{font-style:italic;background:#f6f6f6}
 .sheet .pre{white-space:pre-wrap}
 .sheet .h4{font-weight:700;margin-top:12px}
+.link{background:none;border:0;font:inherit;font-size:16px;color:var(--mut);cursor:pointer;padding:12px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--navy)}
 
-.toast{position:fixed;left:50%;bottom:96px;z-index:60;transform:translateX(-50%);background:rgba(10,43,32,.92);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(10,43,32,.3);max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:8px;padding:10px 16px;font-size:16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(20,50,92,.3);max-width:calc(100vw - 32px)}
 .toast[hidden]{display:none}
-.toast.show{animation:tin .45s var(--spring)}
-@keyframes tin{from{opacity:0;transform:translate(-50%,18px) scale(.9)}}
-.toast button{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;font:inherit;font-size:14px;padding:4px 12px;cursor:pointer;min-height:34px}
-.ov{position:fixed;inset:0;z-index:50;background:rgba(10,43,32,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .25s var(--ease)}
+.toast.show{animation:tin .4s var(--spring)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,16px) scale(.94)}}
+.toast button{background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:6px;font:inherit;font-size:15px;padding:4px 12px;cursor:pointer;min-height:34px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,30,45,.5);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .25s var(--ease)}
 .ov[hidden]{display:none}
 @keyframes fade{from{opacity:0}}
-.box{background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:22px;padding:16px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px rgba(16,92,64,.3);animation:boxin .45s var(--spring)}
-@keyframes boxin{from{opacity:0;transform:translateY(14px) scale(.92)}}
-.box b{font-size:17px}
-.box img{width:100%;max-height:62vh;object-fit:contain;border-radius:10px;border:1px solid var(--ctl);background:#fff}
-.box .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.box{background:#fff;border-top:4px solid var(--navy);border-radius:10px;padding:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(20,30,45,.3);animation:boxin .4s var(--spring)}
+@keyframes boxin{from{opacity:0;transform:translateY(14px) scale(.95)}}
+.box b{font-size:19px;color:var(--navy)}
+.box img{width:100%;max-height:60vh;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
+.box .acts{margin:0;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 #pr{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{@page{size:A4;margin:10mm}html{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block}#pr .sheet{width:auto;padding:0}}
+@media print{@page{size:A4;margin:10mm}html,body{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block}#pr .sheet{width:auto;padding:0}}
 </style>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="top">
+<header class="hd">
   <div class="in">
-    <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-    <span class="brand"><b>รายงาน DCIRs</b><small>สุพรรณบุรี · เขตสุขภาพที่ 5</small></span>
-    <span class="pill" id="pill">กรอกแล้ว 0/12</span>
+    <span class="seal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+    <span class="ttl"><b>แบบรายงาน DCIRs</b><small>สำหรับปลัดกระทรวงสาธารณสุข · จังหวัดสุพรรณบุรี เขตสุขภาพที่ 5</small></span>
+    <div class="clock" aria-live="off"><b id="ck"></b><span id="cd"></span></div>
   </div>
-  <div class="prog"><i id="prog"></i></div>
-</div>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+</header>
 
-<main>
-<div>
-  <h1>รายงานเหตุการณ์สำคัญ</h1>
-  <p class="lead">แบบฟอร์มรายงาน DCIRs สำหรับปลัดกระทรวงสาธารณสุข กรอกแล้วกดคัดลอกส่งไลน์ บันทึกเป็นรูป หรือพิมพ์ได้ทันที</p>
-  <div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ข้อมูลอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ไหน</div>
+<div class="app">
+  <nav class="rail" aria-label="ขั้นตอน"><p class="rh">ขั้นตอนการรายงาน</p><ol id="rail"></ol></nav>
 
-  <form id="f" autocomplete="off" novalidate>
-    <div class="card">
-      <div class="sect"><span class="num"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>ข้อมูลรายงาน</div>
-      <div class="grid">
-        <label class="f full">สรุปสถานการณ์ กรณี<input id="caseT" placeholder="เช่น อุบัติเหตุรถพยาบาลชนระหว่างนำส่งผู้ป่วย"></label>
-        <label class="f">อำเภอ<select id="dist"><option value="">เลือกอำเภอ</option></select></label>
-        <label class="f">วันที่รายงาน<input id="rDate" type="date"><span class="hint" id="rDate-h"></span></label>
+  <main class="stage">
+    <form id="f" autocomplete="off" novalidate>
+
+      <section class="step" data-t="เหตุการณ์">
+        <p class="kick"></p>
+        <h2>ข้อมูลเหตุการณ์</h2>
+        <p class="sub">สรุปสถานการณ์โดยย่อ ระบุอำเภอและวันที่รายงาน</p>
+        <label class="fld"><span>สรุปสถานการณ์ กรณี</span><input class="big" id="caseT" placeholder="เช่น อุบัติเหตุรถพยาบาลชน"></label>
+        <div class="two">
+          <label class="fld"><span>อำเภอ</span><select id="dist"><option value="">เลือกอำเภอ</option></select></label>
+          <label class="fld"><span>วันที่รายงาน</span><input id="rDate" type="date"><small class="hint" id="rDate-h"></small></label>
+        </div>
+      </section>
+
+      <section class="step" data-t="วันเวลา">
+        <p class="kick"></p>
+        <h2>วันและเวลาที่เกิดเหตุ</h2>
+        <p class="sub">1. วันที่เกิดเหตุ และเวลา</p>
+        <button type="button" class="chip" id="now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ใช้วันและเวลาปัจจุบัน</button>
+        <div class="two" style="margin-top:10px">
+          <label class="fld"><span>วันที่เกิดเหตุ</span><input id="iDate" type="date"><small class="hint" id="iDate-h"></small></label>
+          <label class="fld"><span>เวลา</span><input id="iTime" type="time"><small class="hint"></small></label>
+        </div>
+      </section>
+
+      <section class="step" data-t="สถานที่">
+        <p class="kick"></p>
+        <h2>สถานที่เกิดเหตุ</h2>
+        <p class="sub">2. ระบุถนน หมู่บ้าน ตำบล หรือจุดสังเกต</p>
+        <label class="fld"><span>สถานที่เกิดเหตุ</span><input class="big" id="place" placeholder="เช่น ถนนสาย 340 หน้าตลาด ต.ท่าระหัด"></label>
+      </section>
+
+      <section class="step" data-t="ลักษณะเหตุ">
+        <p class="kick"></p>
+        <h2>ลักษณะการเกิดเหตุ</h2>
+        <p class="sub">3. ลำดับเหตุการณ์โดยสรุป</p>
+        <label class="fld"><span>ลักษณะการเกิดเหตุ</span><textarea id="nat" placeholder="เกิดอะไร กับใคร อย่างไร"></textarea></label>
+      </section>
+
+      <section class="step" data-t="เจ้าหน้าที่">
+        <p class="kick"></p>
+        <h2>ผลกระทบต่อเจ้าหน้าที่</h2>
+        <p class="sub">4.1 จำนวนผู้ได้รับผลกระทบ แยกชายและหญิง กด + / − หรือพิมพ์ตัวเลข</p>
+        <button type="button" class="chip" data-none="s">ไม่มีผู้ได้รับผลกระทบ</button>
+        <div class="grp" id="g-s"></div>
+      </section>
+
+      <section class="step" data-t="ประชาชน">
+        <p class="kick"></p>
+        <h2>ผลกระทบต่อประชาชน</h2>
+        <p class="sub">4.2 จำนวนผู้ได้รับผลกระทบ แยกชายและหญิง</p>
+        <button type="button" class="chip" data-none="p">ไม่มีผู้ได้รับผลกระทบ</button>
+        <div class="grp" id="g-p"></div>
+      </section>
+
+      <section class="step" data-t="ความเสียหาย">
+        <p class="kick"></p>
+        <h2>ทรัพย์สินและการช่วยเหลือ</h2>
+        <p class="sub">4.3 ความเสียหายต่อทรัพย์สิน และ 5. การช่วยเหลือเบื้องต้น</p>
+        <label class="fld"><span>4.3 ผลกระทบต่อทรัพย์สิน</span><textarea id="prop" placeholder="เช่น รถพยาบาลเสียหายด้านหน้า"></textarea></label>
+        <label class="fld"><span>5. การช่วยเหลือเบื้องต้น</span><textarea id="aid" placeholder="เช่น ส่งรถกู้ภัยและทีม EMS ไปที่เกิดเหตุ"></textarea></label>
+      </section>
+
+      <section class="step" data-t="ข้อเสนอ">
+        <p class="kick"></p>
+        <h2>ข้อเสนอต่อผู้บริหาร</h2>
+        <p class="sub">6. ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ</p>
+        <label class="fld"><span>ข้อเสนอ</span><textarea id="ask" placeholder="เช่น ขอรถพยาบาลสำรองจากอำเภอข้างเคียง"></textarea></label>
+      </section>
+
+      <section class="step" data-t="ผู้รายงาน">
+        <p class="kick"></p>
+        <h2>ข้อมูลผู้รายงาน</h2>
+        <p class="sub">ระบบจะจำข้อมูลผู้รายงานไว้ในเครื่องนี้ ไม่ต้องกรอกซ้ำในครั้งถัดไป</p>
+        <label class="fld"><span>ชื่อผู้รายงาน</span><input class="big" id="who"></label>
+        <div class="two">
+          <label class="fld"><span>หน่วยงาน</span><input id="org"></label>
+          <label class="fld"><span>เบอร์โทร</span><input id="tel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
+        </div>
+      </section>
+
+      <section class="step" data-t="ตรวจและส่ง">
+        <p class="kick"></p>
+        <h2>ตรวจสอบและส่งรายงาน</h2>
+        <p class="sub">ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น จะไม่ถูกส่งออกจนกว่าผู้รายงานจะคัดลอกหรือแชร์เอง</p>
+        <div class="stats">
+          <div class="stat r"><b id="st-dead">0</b><span>ผู้เสียชีวิต</span></div>
+          <div class="stat a"><b id="st-inj">0</b><span>ผู้บาดเจ็บ/ป่วย</span></div>
+          <div class="stat"><b id="st-ref">0</b><span>ส่งต่อ (Refer)</span></div>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>คัดลอกข้อความ</button>
+          <button type="button" class="btn g" id="im"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>บันทึกรูป</button>
+          <button type="button" class="btn g" id="prb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>พิมพ์ / PDF</button>
+        </div>
+        <div class="paper" id="paper"><div class="sheet" id="sh"></div></div>
+        <button type="button" class="link" id="clr">เริ่มรายงานใหม่ (เก็บชื่อผู้รายงานไว้)</button>
+      </section>
+
+      <div class="nav">
+        <button type="button" class="btn g" id="prev">ย้อนกลับ</button>
+        <span class="sp"></span>
+        <span class="kbd" id="kbd">กด Enter เพื่อไปต่อ</span>
+        <button type="button" class="btn" id="next">ถัดไป <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num">1</span>วันที่เกิดเหตุ</div>
-      <div class="grid">
-        <label class="f">วันที่<input id="iDate" type="date"><span class="hint" id="iDate-h"></span></label>
-        <label class="f">เวลา<input id="iTime" type="time"><span class="hint"></span></label>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num">2</span>สถานที่เกิดเหตุ</div>
-      <input id="place" aria-label="สถานที่เกิดเหตุ" placeholder="เช่น ถนนสาย 340 หน้าตลาด ต.ท่าระหัด">
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num">3</span>ลักษณะการเกิดเหตุ</div>
-      <textarea id="nat" aria-label="ลักษณะการเกิดเหตุ" placeholder="เล่าเหตุการณ์สั้น ๆ ว่าเกิดอะไรขึ้น"></textarea>
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num">4</span>ผลกระทบ</div>
-      <div class="seg" role="tablist" aria-label="กลุ่มผู้ได้รับผลกระทบ">
-        <i id="segi"></i>
-        <button type="button" role="tab" id="tab-s" aria-selected="true">4.1 เจ้าหน้าที่ <b class="bd" id="bd-s">0</b></button>
-        <button type="button" role="tab" id="tab-p" aria-selected="false">4.2 ประชาชน <b class="bd" id="bd-p">0</b></button>
-      </div>
-      <div class="ct" id="ct-s" role="tabpanel" aria-labelledby="tab-s"></div>
-      <div class="ct" id="ct-p" role="tabpanel" aria-labelledby="tab-p" hidden></div>
-      <label class="sub2" for="prop">4.3 ผลกระทบต่อทรัพย์สิน</label>
-      <textarea id="prop" placeholder="รายละเอียดความเสียหาย"></textarea>
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num">5</span>การช่วยเหลือเบื้องต้น</div>
-      <textarea id="aid" aria-label="การช่วยเหลือเบื้องต้น"></textarea>
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num">6</span>ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ</div>
-      <textarea id="ask" aria-label="ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ"></textarea>
-    </div>
-
-    <div class="card">
-      <div class="sect"><span class="num"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>ผู้รายงาน</div>
-      <div class="grid">
-        <label class="f full">ชื่อผู้รายงาน<input id="who"></label>
-        <label class="f">หน่วยงาน<input id="org"></label>
-        <label class="f">เบอร์โทร<input id="tel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
-      </div>
-    </div>
-    <button type="button" class="link" id="clr">ล้างฟอร์ม (เก็บชื่อผู้รายงานไว้)</button>
-  </form>
-</div>
-
-<div class="pv">
-  <div class="card">
-    <div class="pvh"><b>ตัวอย่างรายงาน</b><small>หน้าตาแบบฟอร์มจริง</small></div>
-    <div class="paper" id="paper"><div class="sheet" id="sh"></div></div>
-  </div>
-</div>
-</main>
-
-<div class="bar">
-  <div class="in">
-    <button type="button" class="btn" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>คัดลอกข้อความ</button>
-    <button type="button" class="btn btn-o" id="im"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>บันทึกรูป</button>
-    <button type="button" class="btn btn-o" id="prb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>พิมพ์ / PDF</button>
-  </div>
+    </form>
+  </main>
 </div>
 
 <div class="toast" id="toast" role="status" hidden><span id="tt"></span><button type="button" id="un" hidden>เลิกทำ</button></div>
@@ -233,8 +283,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
     <img id="ovi" alt="รูปรายงาน DCIRs">
     <div class="acts">
       <button type="button" class="btn" id="dlb">ดาวน์โหลด</button>
-      <button type="button" class="btn btn-o" id="shb" hidden>แชร์</button>
-      <button type="button" class="btn btn-o" id="ovc">ปิด</button>
+      <button type="button" class="btn g" id="shb" hidden>แชร์</button>
+      <button type="button" class="btn g" id="ovc">ปิด</button>
     </div>
   </div>
 </div>
@@ -243,35 +293,45 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);backg
 <script>
 {
 const M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const D=['เมืองสุพรรณบุรี','เดิมบางนางบวช','ด่านช้าง','บางปลาม้า','ศรีประจันต์','ดอนเจดีย์','สองพี่น้อง','สามชุก','อู่ทอง','หนองหญ้าไซ'];
 const R=[['dead','ผู้เสียชีวิต'],['inj','ผู้ได้รับบาดเจ็บ/ป่วย'],['dc','D/C'],['adm','Admit'],['obs','Observe'],['ref','Refer']];
 const G=[['s','4.1 ผลกระทบเจ้าหน้าที่'],['p','4.2 ผลกระทบต่อประชาชน']];
-const FILL=['caseT','dist','rDate','iDate','iTime','place','nat','aid','ask','who','org','tel'];
 const KEEP=['dist','who','org','tel'];
-const KEY='dcirs-v1';
+const KEY='dcirs-v1',SKEY='dcirs-step';
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=id=>document.getElementById(id);
 const f=$('f');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const steps=[...document.querySelectorAll('.step')];
+const N=steps.length;
 
 $('dist').insertAdjacentHTML('beforeend',D.map(d=>`<option>${d}</option>`).join(''));
+const stp=(id,l)=>`<div class="stp"><button type="button" data-t="${id}" data-d="-1" aria-label="ลด ${l}">−</button><input id="${id}" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="${l}"><button type="button" data-t="${id}" data-d="1" aria-label="เพิ่ม ${l}">+</button></div>`;
 for(const [g] of G){
-  $('ct-'+g).innerHTML='<div class="hd"></div><div class="hd">ชาย</div><div class="hd">หญิง</div><div class="hd">รวม</div>'+
-  R.map(([k,l],i)=>(i==2?'<div class="sub">รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย</div>':'')+
-    (k=='ref'?`<div class="lb refer">Refer<input type="text" id="${g}-refH" placeholder="ชื่อ รพ." aria-label="โรงพยาบาลที่ส่งต่อ"></div>`:`<div class="lb">${l}</div>`)+
-    `<input id="${g}-${k}-m" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="${l} ชาย"><input id="${g}-${k}-f" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="${l} หญิง"><output id="${g}-${k}-t" class="${k=='dead'?'dead':''}">0</output>`).join('')+
-  `<p class="warn" id="w-${g}" hidden></p>`;
+  $('g-'+g).innerHTML='<div class="row hdr" aria-hidden="true"><div></div><span class="cap">ชาย</span><span class="cap">หญิง</span><span class="cap">รวม</span></div>'+R.map(([k,l],i)=>(i==2?'<p class="mini">รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย</p>':'')+
+    `<div class="row${i>1?' det':''}">`+
+    (k=='ref'?`<div class="lb">Refer<input type="text" id="${g}-refH" placeholder="ชื่อ รพ. ที่ส่งต่อ" aria-label="โรงพยาบาลที่ส่งต่อ"></div>`:`<div class="lb">${l}</div>`)+
+    `<div><span class="cap">ชาย</span>${stp(`${g}-${k}-m`,l+' ชาย')}</div><div><span class="cap">หญิง</span>${stp(`${g}-${k}-f`,l+' หญิง')}</div>`+
+    `<div class="tot"><span class="cap">รวม</span><output id="${g}-${k}-t" class="${k=='dead'?'red':''}">0</output></div></div>`).join('')+
+    `<p class="warn" id="w-${g}" hidden></p>`;
 }
-document.querySelectorAll('.card').forEach((c,i)=>c.style.animationDelay=(0.12+i*0.05)+'s');
+steps.forEach((s,i)=>{s.querySelector('.kick').textContent=`ขั้นตอนที่ ${i+1} จาก ${N}`});
+$('rail').innerHTML=steps.map((s,i)=>`<li><button type="button" data-go="${i}"><span class="n">${i+1}</span>${s.dataset.t}</button></li>`).join('');
+$('bars').innerHTML='<i></i>'.repeat(N);
 
 const v=id=>$(id).value.trim();
 const n=id=>{const x=parseInt($(id).value,10);return x>0?x:0};
 const pad=x=>String(x).padStart(2,'0');
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
 const thd=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return `${d} ${M[m-1]} ${y+543}`};
 const tm=()=>v('iTime')?v('iTime')+' น.':'';
 const refL=g=>'Refer ('+(v(g+'-refH')||'รพ.................')+')';
-const bump=el=>{if(RM)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+const anim=(el,c)=>{if(RM)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+
+function tick(){const d=new Date();$('ck').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())} น.`;$('cd').textContent=`${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()+543}`}
+tick();setInterval(tick,1000);
 
 function counts(){
   const c={};
@@ -280,7 +340,7 @@ function counts(){
     for(const [k] of R){
       const m=n(`${g}-${k}-m`),w=n(`${g}-${k}-f`),o=$(`${g}-${k}-t`);
       c[g][k]=[m,w,m+w];
-      if(o.textContent!=String(m+w)){o.textContent=m+w;bump(o)}
+      if(o.textContent!=String(m+w)){o.textContent=m+w;anim(o,'flip')}
     }
   }
   return c;
@@ -355,9 +415,9 @@ function draw(c){
   const grp=(g,t)=>{
     y+=10;const nw=72,lw=W-2*P-3*nw,h=LH+8;
     const row=(cells,o)=>{let X=P;cells.forEach((s,i)=>{const w=i?nw:lw;box(X,y,w,h,o.fill);txt(String(s),i?X+w/2:X+(o.ind?26:8),y+4,o.b,i?'center':'left');X+=w});y+=h};
-    row([t,'ชาย','หญิง','รวม'],{b:1,fill:'#e9f1ec'});
+    row([t,'ชาย','หญิง','รวม'],{b:1,fill:'#eeeeee'});
     for(const [k,l] of R){
-      if(k=='dc'){box(P,y,W-2*P,h,'#f6f8f7');txt('รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย',P+8,y+4);y+=h}
+      if(k=='dc'){box(P,y,W-2*P,h,'#f6f6f6');txt('รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย',P+8,y+4);y+=h}
       row([k=='ref'?refL(g):l,...c[g][k]],{ind:!(k=='dead'||k=='inj')});
     }
   };
@@ -382,38 +442,68 @@ function draw(c){
 const ids=()=>[...f.querySelectorAll('input,select,textarea')].map(e=>e.id);
 const state=()=>{const o={};for(const id of ids())o[id]=$(id).value;return o};
 function load(o){for(const id of ids())$(id).value=o[id]??'';if(!$('rDate').value)$('rDate').value=today()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()));localStorage.setItem(SKEY,String(cur))}catch(e){}}
 
 function fit(){$('sh').style.zoom=Math.min(1,$('paper').clientWidth/760)}
-let lastDone=-1;
+function countUp(el,to){
+  const from=parseInt(el.textContent,10)||0;if(from==to)return;
+  if(RM){el.textContent=to;return}
+  const t0=performance.now(),d=700;
+  const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};
+  requestAnimationFrame(st);
+}
 function upd(){
   const c=counts();
-  $('sh').innerHTML=sheet(c);
   for(const [g] of G){
-    const o=c[g],d=o.dc[2]+o.adm[2]+o.obs[2]+o.ref[2],w=$('w-'+g),b=$('bd-'+g),tot=o.dead[2]+o.inj[2];
+    const o=c[g],d=o.dc[2]+o.adm[2]+o.obs[2]+o.ref[2],w=$('w-'+g);
     if(d&&d!=o.inj[2]){w.hidden=false;w.textContent=`D/C + Admit + Observe + Refer รวม ${d} คน แต่ผู้ได้รับบาดเจ็บ/ป่วยรวม ${o.inj[2]} คน`}else w.hidden=true;
-    if(b.textContent!=String(tot)){b.textContent=tot;bump(b)}
-    b.classList.toggle('red',o.dead[2]>0);
   }
   $('rDate-h').textContent=thd(v('rDate'));$('iDate-h').textContent=thd(v('iDate'));
-  const done=FILL.filter(id=>v(id)).length;
-  $('prog').style.width=(done/FILL.length*100)+'%';
-  $('pill').textContent=`กรอกแล้ว ${done}/${FILL.length}`;
-  if(done!=lastDone&&lastDone>=0)bump($('pill'));
-  lastDone=done;
+  if(cur==N-1)summary(c);
   save();
+  return c;
+}
+function summary(c){
+  c=c||counts();
+  $('sh').innerHTML=sheet(c);fit();
+  countUp($('st-dead'),c.s.dead[2]+c.p.dead[2]);
+  countUp($('st-inj'),c.s.inj[2]+c.p.inj[2]);
+  countUp($('st-ref'),c.s.ref[2]+c.p.ref[2]);
 }
 f.addEventListener('input',upd);
 f.addEventListener('submit',e=>e.preventDefault());
 const ro=new ResizeObserver(fit);ro.observe($('paper'));
 
-const tabs=[$('tab-s'),$('tab-p')];
-function tab(i){
-  tabs.forEach((b,j)=>b.setAttribute('aria-selected',String(i==j)));
-  $('segi').style.transform=`translateX(${i*100}%)`;
-  G.forEach(([g],j)=>{$('ct-'+g).hidden=i!=j});
+let cur=0,maxI=0;
+function go(i,back){
+  i=Math.max(0,Math.min(N-1,i));
+  steps.forEach((s,j)=>{s.classList.toggle('on',j==i);s.classList.toggle('bk',j==i&&!!back)});
+  if(!RM&&steps[i]){steps[i].style.animation='none';void steps[i].offsetWidth;steps[i].style.animation=''}
+  cur=i;maxI=Math.max(maxI,i);
+  [...$('rail').children].forEach((li,j)=>{li.classList.toggle('on',j==i);li.classList.toggle('d',j<maxI&&j!=i)});
+  [...$('bars').children].forEach((b,j)=>b.classList.toggle('d',j<=i));
+  $('prev').style.display=i?'':'none';
+  $('next').style.display=i==N-1?'none':'';
+  $('kbd').style.display=i==N-1?'none':'';
+  $('next').firstChild.textContent=i==N-2?'ตรวจรายงาน ':'ถัดไป ';
+  if(i==N-1)summary();
+  window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  const first=steps[i].querySelector('input,select,textarea');
+  if(first&&matchMedia('(pointer:fine)').matches)setTimeout(()=>first.focus({preventScroll:true}),350);
+  save();
 }
-tabs.forEach((b,i)=>{b.onclick=()=>tab(i);b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){tab(1-i);tabs[1-i].focus()}}});
+$('next').onclick=()=>go(cur+1);
+$('prev').onclick=()=>go(cur-1,true);
+$('rail').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const i=+b.dataset.go;go(i,i<cur)}};
+f.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName!='TEXTAREA'&&!e.target.closest('.stp button')){e.preventDefault();if(cur<N-1)go(cur+1)}});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]');
+  if(b){const el=$(b.dataset.t),nv=Math.max(0,(parseInt(el.value,10)||0)+(+b.dataset.d));el.value=nv||'';el.dispatchEvent(new Event('input',{bubbles:true}));return}
+  const z=e.target.closest('[data-none]');
+  if(z){const g=z.dataset.none;for(const [k] of R){$(`${g}-${k}-m`).value='';$(`${g}-${k}-f`).value=''}$(g+'-refH').value='';upd();go(cur+1)}
+});
+$('now').onclick=()=>{const d=new Date();$('iDate').value=ymd(d);$('iTime').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;upd();say('ใส่วันเวลาตอนนี้แล้ว')};
 
 document.addEventListener('pointerdown',e=>{
   const b=e.target.closest('.btn');if(!b||RM)return;
@@ -425,10 +515,10 @@ document.addEventListener('pointerdown',e=>{
 let tmr,undo=null;
 function say(t,canUndo){
   const el=$('toast');$('tt').textContent=t;$('un').hidden=!canUndo;el.hidden=false;
-  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  anim(el,'show');
   clearTimeout(tmr);tmr=setTimeout(()=>{el.hidden=true},canUndo?6000:2600);
 }
-$('un').onclick=()=>{if(undo){load(undo);undo=null;upd();say('กู้ข้อมูลคืนแล้ว')}};
+$('un').onclick=()=>{if(undo){load(undo);undo=null;upd();go(N-1);say('กู้รายงานคืนแล้ว')}};
 
 $('cp').onclick=async()=>{
   const t=text(counts());
@@ -436,13 +526,14 @@ $('cp').onclick=async()=>{
   catch(e){
     const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy')}catch(_){}
-    ta.remove();say(ok?'คัดลอกแล้ว วางในไลน์ได้เลย':'คัดลอกไม่ได้ ลองใช้ปุ่มบันทึกรูปแทน');
+    ta.remove();say(ok?'คัดลอกแล้ว วางในไลน์ได้เลย':'คัดลอกไม่ได้ ลองใช้ปุ่มบันทึกเป็นรูปแทน');
   }
 };
 
 let blob=null,url=null;
 const fname=()=>`DCIRs_${v('dist')||'รายงาน'}_${v('iDate')||today()}.png`;
 $('im').onclick=async()=>{
+  say('กำลังสร้างรูป…');
   try{
     try{await Promise.all(['15px Sarabun','700 15px Sarabun','700 17px Sarabun'].map(s=>document.fonts.load(s)))}catch(e){}
     const cv=draw(counts());
@@ -451,7 +542,7 @@ $('im').onclick=async()=>{
     $('ovi').src=url;
     const file=new File([blob],fname(),{type:'image/png'});
     $('shb').hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));
-    $('ov').hidden=false;$('dlb').focus();
+    $('toast').hidden=true;$('ov').hidden=false;$('dlb').focus();
   }catch(e){say('สร้างรูปไม่สำเร็จ ใช้ปุ่มคัดลอกข้อความแทน')}
 };
 $('dlb').onclick=()=>{if(!url)return;const a=document.createElement('a');a.href=url;a.download=fname();document.body.appendChild(a);a.click();a.remove();say('บันทึกรูปแล้ว')};
@@ -464,15 +555,19 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('ov').hidden)clos
 $('prb').onclick=()=>{$('pr').innerHTML='<div class="sheet">'+sheet(counts())+'</div>';window.print()};
 
 let armed=false,at;
+const clrTxt='เริ่มรายงานใหม่ (เก็บชื่อผู้รายงานไว้)';
 $('clr').onclick=()=>{
-  if(!armed){armed=true;$('clr').textContent='กดอีกครั้งเพื่อยืนยันล้างฟอร์ม';at=setTimeout(()=>{armed=false;$('clr').textContent='ล้างฟอร์ม (เก็บชื่อผู้รายงานไว้)'},3000);return}
-  clearTimeout(at);armed=false;$('clr').textContent='ล้างฟอร์ม (เก็บชื่อผู้รายงานไว้)';
+  if(!armed){armed=true;$('clr').textContent='กดอีกครั้งเพื่อยืนยัน ล้างรายงานนี้';at=setTimeout(()=>{armed=false;$('clr').textContent=clrTxt},3000);return}
+  clearTimeout(at);armed=false;$('clr').textContent=clrTxt;
   undo=state();const keep={};for(const k of KEEP)keep[k]=undo[k];
-  load(keep);upd();tab(0);window.scrollTo({top:0,behavior:RM?'auto':'smooth'});say('ล้างฟอร์มแล้ว',true);
+  load(keep);maxI=0;upd();go(0,true);say('เริ่มรายงานใหม่แล้ว',true);
 };
 
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-load(saved||{});upd();fit();
+let saved=null,si=0;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null');si=parseInt(localStorage.getItem(SKEY)||'0',10)||0}catch(e){}
+load(saved||{});
+maxI=si;
+upd();go(si);
 }
 </script>
 </body>
