@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a8fea">
+<title>รายงาน DCIRs · สุพรรณบุรี</title>
+<meta name="description" content="แบบฟอร์มรายงานเหตุการณ์สำคัญ DCIRs สำหรับปลัดกระทรวงสาธารณสุข กรอกแล้วคัดลอกส่งไลน์ บันทึกเป็นรูป หรือพิมพ์ได้ทันที">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#2f7cf6;--p-d:#1d4fc4;--ar:47,124,246;--grad:linear-gradient(135deg,#6cb8ff 0%,#3b8cff 50%,#3a62ea 100%);--text:#0d2444;--text2:#2c476e;--muted:#536d96;--faint:#8aa0bf;--line:rgba(255,255,255,.9);--ctl:rgba(186,209,241,.95);--surface:rgba(255,255,255,.62);--red:#d92d20;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:radial-gradient(700px 520px at 50% 6%,#4a8fea 0%,rgba(74,143,234,0) 70%),radial-gradient(600px 500px at 100% 100%,#5b7ff0 0%,rgba(91,127,240,0) 70%),radial-gradient(560px 480px at 0% 100%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#8cbcf2 0%,#a8cdf6 55%,#cfe1fa 100%) fixed #a8cdf6;min-height:100%}
+body{margin:0;color:var(--text);font:16px/1.55 'IBM Plex Sans Thai','Leelawadee UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+.blobs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;opacity:.7}
+.blobs i:nth-child(1){width:520px;height:520px;left:-160px;top:-140px;background:radial-gradient(circle,#3c82e8 0%,rgba(60,130,232,0) 68%)}
+.blobs i:nth-child(2){width:460px;height:460px;right:-140px;top:28%;background:radial-gradient(circle,#5e7ef2 0%,rgba(94,126,242,0) 68%)}
+.blobs i:nth-child(3){width:420px;height:420px;left:18%;bottom:-160px;background:radial-gradient(circle,#bfe0ff 0%,rgba(191,224,255,0) 68%)}
+.blobs i:nth-child(4){width:360px;height:360px;right:12%;bottom:4%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 68%)}
+.blobs i:nth-child(5){width:320px;height:320px;left:46%;top:6%;background:radial-gradient(circle,#8fd0ff 0%,rgba(143,208,255,0) 68%)}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){.blobs i{animation:drift 22s ease-in-out infinite alternate}.blobs i:nth-child(2){animation-duration:28s}.blobs i:nth-child(3){animation-duration:19s}.blobs i:nth-child(4){animation-duration:25s}.blobs i:nth-child(5){animation-duration:30s}}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.5);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;flex:none;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 16px rgba(var(--ar),.35);animation:pop .6s var(--spring) both}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand small{display:block;font-size:13px;color:var(--muted)}
+.pill{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--p-d);background:rgba(255,255,255,.8);border:1px solid var(--ctl);border-radius:999px;padding:4px 12px}
+.prog{height:3px;background:rgba(var(--ar),.12)}
+.prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:0 3px 3px 0;transition:width .6s var(--spring)}
+
+main{max-width:1120px;margin:0 auto;padding:22px 16px 130px;display:grid;gap:22px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:28px 24px 130px}.pv{position:sticky;top:84px;align-self:start}}
+h1{font-size:clamp(27px,4vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;animation:rise .55s var(--ease) both}
+.lead{margin:0 0 10px;color:var(--text2);font-size:15px;animation:rise .55s .05s var(--ease) both}
+.lock{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:16px;animation:rise .55s .1s var(--ease) both}
+.card{background:var(--surface);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:14px;box-shadow:0 14px 40px rgba(28,78,168,.14),inset 0 1px 0 #fff;animation:rise .55s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes pop{from{transform:scale(0)}}
+.sect{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:14px}
+.num{width:28px;height:28px;flex:none;border-radius:50%;background:rgba(var(--ar),.14);color:var(--p-d);display:grid;place-items:center;font-size:14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text2);font-weight:500}
+.hint{font-size:13px;color:var(--muted);font-weight:400;min-height:1em}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--text);width:100%;height:48px;border:1px solid var(--ctl);border-radius:14px;padding:0 14px;background:rgba(255,255,255,.82);transition:border-color .2s,box-shadow .2s,background-color .2s}
+textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.55}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);background-color:#fff;box-shadow:0 0 0 4px rgba(var(--ar),.18)}
+::placeholder{color:#9db0cb}
+
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.5);border:1px solid var(--ctl);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;box-shadow:0 4px 12px rgba(28,78,168,.14);transition:transform .45s var(--spring)}
+.seg button{position:relative;z-index:1;background:none;border:0;min-height:42px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px}
+.seg button[aria-selected=true]{color:var(--p-d)}
+.seg button:focus-visible{outline:3px solid rgba(var(--ar),.5)}
+.bd{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(var(--ar),.14);color:var(--p-d);font-size:13px;display:inline-grid;place-items:center}
+.bd.red{background:#ef4444;color:#fff;box-shadow:0 0 0 2px #fff}
+.ct{display:grid;grid-template-columns:minmax(0,1.55fr) repeat(3,minmax(0,.8fr));gap:8px;align-items:center;animation:rise .4s var(--ease) both}
+.ct[hidden]{display:none}
+.ct .hd{font-size:13px;color:var(--muted);text-align:center;font-weight:500}
+.ct .lb{font-size:15px;color:var(--text2)}
+.ct .sub{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px;padding-top:10px;border-top:1px dashed var(--ctl)}
+.ct input{text-align:center;padding:0 4px;height:44px}
+.ct output{text-align:center;font-weight:700;font-size:19px;color:var(--p-d);font-variant-numeric:tabular-nums}
+.ct output.dead{color:var(--red)}
+.ct .refer input{margin-top:4px;text-align:left;padding:0 10px;font-size:15px;height:40px}
+.pop{animation:bump .45s var(--spring)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.warn{grid-column:1/-1;color:#b42318;background:#fdeaea;border-radius:12px;padding:8px 12px;font-size:13px;margin:6px 0 0;animation:rise .35s var(--ease) both}
+.warn[hidden]{display:none}
+.sub2{font-size:15px;font-weight:600;color:var(--text2);margin:18px 0 6px;display:block}
+
+.btn{position:relative;overflow:hidden;height:50px;border:0;border-radius:15px;background:var(--grad);color:#fff;font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer;box-shadow:0 10px 26px rgba(var(--ar),.35),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .18s var(--spring),filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn-o{background:rgba(255,255,255,.85);color:var(--p-d);box-shadow:0 4px 14px rgba(28,78,168,.1);border:1px solid var(--ctl)}
+.btn svg{flex:none}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
+.btn-o .rip{background:rgba(var(--ar),.18)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.link{background:none;border:0;font:inherit;font-size:15px;color:var(--p-d);cursor:pointer;padding:10px 4px;min-height:44px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.55);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));animation:up .6s .2s var(--spring) both}
+.bar .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+@media(max-width:420px){.bar .in{grid-template-columns:1fr 1fr}.bar .in .btn:first-child{grid-column:1/-1}}
+@keyframes up{from{transform:translateY(100%)}}
+
+.pv .card{padding:16px}
+.pvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.pvh small{font-size:13px;color:var(--muted)}
+.paper{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(28,78,168,.14)}
+.sheet{width:760px;background:#fff;color:#000;padding:26px 32px;font:15px/1.5 Sarabun,Tahoma,sans-serif}
+.sheet .t{text-align:center;font-weight:700;font-size:17px}
+.sheet .c{text-align:center}
+.sheet table{width:100%;border-collapse:collapse;margin-top:10px}
+.sheet td,.sheet th{border:1px solid #000;padding:4px 8px;vertical-align:top;text-align:left}
+.sheet th{background:#e9f1ec}
+.sheet .n{text-align:center;width:72px}
+.sheet .k{font-weight:700;width:200px}
+.sheet .ind{padding-left:26px}
+.sheet .sb{font-style:italic;background:#f6f8f7}
+.sheet .pre{white-space:pre-wrap}
+.sheet .h4{font-weight:700;margin-top:12px}
+
+.toast{position:fixed;left:50%;bottom:96px;z-index:60;transform:translateX(-50%);background:rgba(13,36,68,.92);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(13,36,68,.3);max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast.show{animation:tin .45s var(--spring)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,18px) scale(.9)}}
+.toast button{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;font:inherit;font-size:14px;padding:4px 12px;cursor:pointer;min-height:34px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(13,36,68,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .25s var(--ease)}
+.ov[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.box{background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:22px;padding:16px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px rgba(25,70,150,.3);animation:boxin .45s var(--spring)}
+@keyframes boxin{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.box b{font-size:17px}
+.box img{width:100%;max-height:62vh;object-fit:contain;border-radius:10px;border:1px solid var(--ctl);background:#fff}
+.box .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+#pr{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{@page{size:A4;margin:10mm}html{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block}#pr .sheet{width:auto;padding:0}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="in">
+    <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span class="brand"><b>รายงาน DCIRs</b><small>สุพรรณบุรี · เขตสุขภาพที่ 5</small></span>
+    <span class="pill" id="pill">กรอกแล้ว 0/12</span>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</div>
+
+<main>
+<div>
+  <h1>รายงานเหตุการณ์สำคัญ</h1>
+  <p class="lead">แบบฟอร์มรายงาน DCIRs สำหรับปลัดกระทรวงสาธารณสุข กรอกแล้วกดคัดลอกส่งไลน์ บันทึกเป็นรูป หรือพิมพ์ได้ทันที</p>
+  <div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ข้อมูลอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ไหน</div>
+
+  <form id="f" autocomplete="off" novalidate>
+    <div class="card">
+      <div class="sect"><span class="num"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>ข้อมูลรายงาน</div>
+      <div class="grid">
+        <label class="f full">สรุปสถานการณ์ กรณี<input id="caseT" placeholder="เช่น อุบัติเหตุรถพยาบาลชนระหว่างนำส่งผู้ป่วย"></label>
+        <label class="f">อำเภอ<select id="dist"><option value="">เลือกอำเภอ</option></select></label>
+        <label class="f">วันที่รายงาน<input id="rDate" type="date"><span class="hint" id="rDate-h"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num">1</span>วันที่เกิดเหตุ</div>
+      <div class="grid">
+        <label class="f">วันที่<input id="iDate" type="date"><span class="hint" id="iDate-h"></span></label>
+        <label class="f">เวลา<input id="iTime" type="time"><span class="hint"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num">2</span>สถานที่เกิดเหตุ</div>
+      <input id="place" aria-label="สถานที่เกิดเหตุ" placeholder="เช่น ถนนสาย 340 หน้าตลาด ต.ท่าระหัด">
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num">3</span>ลักษณะการเกิดเหตุ</div>
+      <textarea id="nat" aria-label="ลักษณะการเกิดเหตุ" placeholder="เล่าเหตุการณ์สั้น ๆ ว่าเกิดอะไรขึ้น"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num">4</span>ผลกระทบ</div>
+      <div class="seg" role="tablist" aria-label="กลุ่มผู้ได้รับผลกระทบ">
+        <i id="segi"></i>
+        <button type="button" role="tab" id="tab-s" aria-selected="true">4.1 เจ้าหน้าที่ <b class="bd" id="bd-s">0</b></button>
+        <button type="button" role="tab" id="tab-p" aria-selected="false">4.2 ประชาชน <b class="bd" id="bd-p">0</b></button>
+      </div>
+      <div class="ct" id="ct-s" role="tabpanel" aria-labelledby="tab-s"></div>
+      <div class="ct" id="ct-p" role="tabpanel" aria-labelledby="tab-p" hidden></div>
+      <label class="sub2" for="prop">4.3 ผลกระทบต่อทรัพย์สิน</label>
+      <textarea id="prop" placeholder="รายละเอียดความเสียหาย"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num">5</span>การช่วยเหลือเบื้องต้น</div>
+      <textarea id="aid" aria-label="การช่วยเหลือเบื้องต้น"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num">6</span>ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ</div>
+      <textarea id="ask" aria-label="ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="sect"><span class="num"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>ผู้รายงาน</div>
+      <div class="grid">
+        <label class="f full">ชื่อผู้รายงาน<input id="who"></label>
+        <label class="f">หน่วยงาน<input id="org"></label>
+        <label class="f">เบอร์โทร<input id="tel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
+      </div>
+    </div>
+    <button type="button" class="link" id="clr">ล้างฟอร์ม (เก็บชื่อผู้รายงานไว้)</button>
+  </form>
+</div>
+
+<div class="pv">
+  <div class="card">
+    <div class="pvh"><b>ตัวอย่างรายงาน</b><small>หน้าตาแบบฟอร์มจริง</small></div>
+    <div class="paper" id="paper"><div class="sheet" id="sh"></div></div>
+  </div>
+</div>
+</main>
+
+<div class="bar">
+  <div class="in">
+    <button type="button" class="btn" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>คัดลอกข้อความ</button>
+    <button type="button" class="btn btn-o" id="im"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>บันทึกรูป</button>
+    <button type="button" class="btn btn-o" id="prb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>พิมพ์ / PDF</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden><span id="tt"></span><button type="button" id="un" hidden>เลิกทำ</button></div>
+<div class="ov" id="ov" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-label="รูปรายงาน">
+    <b>รูปรายงานพร้อมแล้ว</b>
+    <img id="ovi" alt="รูปรายงาน DCIRs">
+    <div class="acts">
+      <button type="button" class="btn" id="dlb">ดาวน์โหลด</button>
+      <button type="button" class="btn btn-o" id="shb" hidden>แชร์</button>
+      <button type="button" class="btn btn-o" id="ovc">ปิด</button>
+    </div>
+  </div>
+</div>
+<div id="pr"></div>
+
+<script>
+{
+const M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const D=['เมืองสุพรรณบุรี','เดิมบางนางบวช','ด่านช้าง','บางปลาม้า','ศรีประจันต์','ดอนเจดีย์','สองพี่น้อง','สามชุก','อู่ทอง','หนองหญ้าไซ'];
+const R=[['dead','ผู้เสียชีวิต'],['inj','ผู้ได้รับบาดเจ็บ/ป่วย'],['dc','D/C'],['adm','Admit'],['obs','Observe'],['ref','Refer']];
+const G=[['s','4.1 ผลกระทบเจ้าหน้าที่'],['p','4.2 ผลกระทบต่อประชาชน']];
+const FILL=['caseT','dist','rDate','iDate','iTime','place','nat','aid','ask','who','org','tel'];
+const KEEP=['dist','who','org','tel'];
+const KEY='dcirs-v1';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=id=>document.getElementById(id);
+const f=$('f');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('dist').insertAdjacentHTML('beforeend',D.map(d=>`<option>${d}</option>`).join(''));
+for(const [g] of G){
+  $('ct-'+g).innerHTML='<div class="hd"></div><div class="hd">ชาย</div><div class="hd">หญิง</div><div class="hd">รวม</div>'+
+  R.map(([k,l],i)=>(i==2?'<div class="sub">รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย</div>':'')+
+    (k=='ref'?`<div class="lb refer">Refer<input type="text" id="${g}-refH" placeholder="ชื่อ รพ." aria-label="โรงพยาบาลที่ส่งต่อ"></div>`:`<div class="lb">${l}</div>`)+
+    `<input id="${g}-${k}-m" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="${l} ชาย"><input id="${g}-${k}-f" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="${l} หญิง"><output id="${g}-${k}-t" class="${k=='dead'?'dead':''}">0</output>`).join('')+
+  `<p class="warn" id="w-${g}" hidden></p>`;
+}
+document.querySelectorAll('.card').forEach((c,i)=>c.style.animationDelay=(0.12+i*0.05)+'s');
+
+const v=id=>$(id).value.trim();
+const n=id=>{const x=parseInt($(id).value,10);return x>0?x:0};
+const pad=x=>String(x).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const thd=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return `${d} ${M[m-1]} ${y+543}`};
+const tm=()=>v('iTime')?v('iTime')+' น.':'';
+const refL=g=>'Refer ('+(v(g+'-refH')||'รพ.................')+')';
+const bump=el=>{if(RM)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+
+function counts(){
+  const c={};
+  for(const [g] of G){
+    c[g]={};
+    for(const [k] of R){
+      const m=n(`${g}-${k}-m`),w=n(`${g}-${k}-f`),o=$(`${g}-${k}-t`);
+      c[g][k]=[m,w,m+w];
+      if(o.textContent!=String(m+w)){o.textContent=m+w;bump(o)}
+    }
+  }
+  return c;
+}
+
+function text(c){
+  const L=['แบบฟอร์มรายงาน DCIRs สำหรับปลัดกระทรวงสาธารณสุข','(Director Critical Information Requirement: DCIRs)',
+    'สรุปสถานการณ์ กรณี '+(v('caseT')||'-'),
+    `อำเภอ${v('dist')||'-'} จังหวัดสุพรรณบุรี เขตสุขภาพที่ 5`,
+    'วันที่ '+(thd(v('rDate'))||'-'),'',
+    `1. วันที่เกิดเหตุ ${thd(v('iDate'))||'-'} เวลา ${tm()||'-'}`,
+    '2. สถานที่เกิดเหตุ '+(v('place')||'-'),
+    '3. ลักษณะการเกิดเหตุ '+(v('nat')||'-'),
+    '4. ผลกระทบ'];
+  for(const [g,t] of G){
+    L.push(t);
+    for(const [k,l] of R){
+      if(k=='dc')L.push('  รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย');
+      const [m,w,s]=c[g][k];
+      L.push(`${k=='dead'||k=='inj'?'- ':'  • '}${k=='ref'?refL(g):l} ชาย ${m} หญิง ${w} รวม ${s}`);
+    }
+  }
+  L.push('4.3 ผลกระทบต่อทรัพย์สิน '+(v('prop')||'-'),
+    '5. การช่วยเหลือเบื้องต้น '+(v('aid')||'-'),
+    '6. ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ '+(v('ask')||'-'),'',
+    'ผู้รายงาน '+(v('who')||'-'),'หน่วยงาน '+(v('org')||'-'),'เบอร์โทร '+(v('tel')||'-'));
+  return L.join('\n');
+}
+
+function sheet(c){
+  const kv=(k,x)=>`<tr><td class="k">${k}</td><td class="pre">${esc(x)||'&nbsp;'}</td></tr>`;
+  const grp=(g,t)=>`<table><tr><th>${t}</th><th class="n">ชาย</th><th class="n">หญิง</th><th class="n">รวม</th></tr>`+
+    R.map(([k,l])=>(k=='dc'?'<tr><td colspan="4" class="sb">รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย</td></tr>':'')+
+      `<tr><td class="${k=='dead'||k=='inj'?'':'ind'}">${esc(k=='ref'?refL(g):l)}</td>${c[g][k].map(x=>`<td class="n">${x}</td>`).join('')}</tr>`).join('')+'</table>';
+  return '<div class="t">แบบฟอร์มรายงาน DCIRs สำหรับปลัดกระทรวงสาธารณสุข</div><div class="c">(Director Critical Information Requirement: DCIRs)</div>'+
+    `<div class="c">สรุปสถานการณ์ กรณี ${esc(v('caseT'))||'..............................'}</div>`+
+    `<div class="c">อำเภอ${esc(v('dist'))||'..................'} จังหวัดสุพรรณบุรี เขตสุขภาพที่ 5</div>`+
+    `<div class="c">วันที่ ${esc(thd(v('rDate')))||'..................'}</div>`+
+    '<table>'+kv('1.วันที่เกิดเหตุ',(thd(v('iDate'))||'-')+'    เวลา '+(tm()||'-'))+kv('2.สถานที่เกิดเหตุ',v('place'))+kv('3.ลักษณะการเกิดเหตุ',v('nat'))+'</table>'+
+    '<div class="h4">4.ผลกระทบ</div>'+grp('s','4.1 ผลกระทบเจ้าหน้าที่')+grp('p','4.2 ผลกระทบต่อประชาชน')+
+    '<table>'+kv('4.3 ผลกระทบต่อทรัพย์สิน',v('prop'))+kv('5.การช่วยเหลือเบื้องต้น',v('aid'))+kv('6.ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ',v('ask'))+
+    kv('ผู้รายงาน',v('who'))+kv('หน่วยงาน',v('org'))+kv('เบอร์โทร',v('tel'))+'</table>';
+}
+
+function draw(c){
+  const W=760,P=32,S=2,LH=22,FS=15,cv=document.createElement('canvas'),x=cv.getContext('2d');
+  const F=(b,s=FS)=>`${b?'700 ':''}${s}px Sarabun, Tahoma, sans-serif`;
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
+  const wrap=(t,w,b)=>{
+    x.font=F(b);const out=[];
+    for(const para of String(t).split('\n')){
+      const parts=seg?[...seg.segment(para)].map(s=>s.segment):para.split(/(\s+)/);
+      let line='';
+      for(const p of parts){const tr=line+p;if(!line||x.measureText(tr).width<=w)line=tr;else{out.push(line.trimEnd());line=p.trimStart()}}
+      out.push(line);
+    }
+    return out;
+  };
+  const ops=[];let y=P;
+  const txt=(s,X,Y,b,al,size)=>ops.push({s,X,Y,b,al:al||'left',size});
+  const box=(X,Y,w,h,fill)=>ops.push({box:1,X,Y,w,h,fill});
+  const center=(s,b,size)=>{for(const l of wrap(s,W-2*P,b)){txt(l,W/2,y,b,'center',size);y+=LH}};
+  const kvt=rows=>{
+    y+=10;const kw=200,vw=W-2*P-kw;
+    for(const [k,val] of rows){
+      const kl=wrap(k,kw-16,1),vl=wrap(val||' ',vw-16,0),h=Math.max(kl.length,vl.length)*LH+8;
+      box(P,y,kw,h);box(P+kw,y,vw,h);
+      kl.forEach((l,i)=>txt(l,P+8,y+4+i*LH,1));vl.forEach((l,i)=>txt(l,P+kw+8,y+4+i*LH,0));
+      y+=h;
+    }
+  };
+  const grp=(g,t)=>{
+    y+=10;const nw=72,lw=W-2*P-3*nw,h=LH+8;
+    const row=(cells,o)=>{let X=P;cells.forEach((s,i)=>{const w=i?nw:lw;box(X,y,w,h,o.fill);txt(String(s),i?X+w/2:X+(o.ind?26:8),y+4,o.b,i?'center':'left');X+=w});y+=h};
+    row([t,'ชาย','หญิง','รวม'],{b:1,fill:'#e9f1ec'});
+    for(const [k,l] of R){
+      if(k=='dc'){box(P,y,W-2*P,h,'#f6f8f7');txt('รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย',P+8,y+4);y+=h}
+      row([k=='ref'?refL(g):l,...c[g][k]],{ind:!(k=='dead'||k=='inj')});
+    }
+  };
+  center('แบบฟอร์มรายงาน DCIRs สำหรับปลัดกระทรวงสาธารณสุข',1,17);
+  center('(Director Critical Information Requirement: DCIRs)');
+  center('สรุปสถานการณ์ กรณี '+(v('caseT')||'..............................'));
+  center(`อำเภอ${v('dist')||'..................'} จังหวัดสุพรรณบุรี เขตสุขภาพที่ 5`);
+  center('วันที่ '+(thd(v('rDate'))||'..................'));
+  kvt([['1.วันที่เกิดเหตุ',(thd(v('iDate'))||'-')+'    เวลา '+(tm()||'-')],['2.สถานที่เกิดเหตุ',v('place')],['3.ลักษณะการเกิดเหตุ',v('nat')]]);
+  y+=10;txt('4.ผลกระทบ',P,y,1);y+=LH;
+  grp('s','4.1 ผลกระทบเจ้าหน้าที่');grp('p','4.2 ผลกระทบต่อประชาชน');
+  kvt([['4.3 ผลกระทบต่อทรัพย์สิน',v('prop')],['5.การช่วยเหลือเบื้องต้น',v('aid')],['6.ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ',v('ask')],['ผู้รายงาน',v('who')],['หน่วยงาน',v('org')],['เบอร์โทร',v('tel')]]);
+  const H=y+P;cv.width=W*S;cv.height=H*S;x.scale(S,S);
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='top';x.lineWidth=1;
+  for(const o of ops){
+    if(o.box){if(o.fill){x.fillStyle=o.fill;x.fillRect(o.X,o.Y,o.w,o.h)}x.strokeStyle='#000';x.strokeRect(o.X+.5,o.Y+.5,o.w,o.h)}
+    else{x.fillStyle='#000';x.font=F(o.b,o.size);x.textAlign=o.al;x.fillText(o.s,o.X,o.Y+3)}
+  }
+  return cv;
+}
+
+const ids=()=>[...f.querySelectorAll('input,select,textarea')].map(e=>e.id);
+const state=()=>{const o={};for(const id of ids())o[id]=$(id).value;return o};
+function load(o){for(const id of ids())$(id).value=o[id]??'';if(!$('rDate').value)$('rDate').value=today()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+
+function fit(){$('sh').style.zoom=Math.min(1,$('paper').clientWidth/760)}
+let lastDone=-1;
+function upd(){
+  const c=counts();
+  $('sh').innerHTML=sheet(c);
+  for(const [g] of G){
+    const o=c[g],d=o.dc[2]+o.adm[2]+o.obs[2]+o.ref[2],w=$('w-'+g),b=$('bd-'+g),tot=o.dead[2]+o.inj[2];
+    if(d&&d!=o.inj[2]){w.hidden=false;w.textContent=`D/C + Admit + Observe + Refer รวม ${d} คน แต่ผู้ได้รับบาดเจ็บ/ป่วยรวม ${o.inj[2]} คน`}else w.hidden=true;
+    if(b.textContent!=String(tot)){b.textContent=tot;bump(b)}
+    b.classList.toggle('red',o.dead[2]>0);
+  }
+  $('rDate-h').textContent=thd(v('rDate'));$('iDate-h').textContent=thd(v('iDate'));
+  const done=FILL.filter(id=>v(id)).length;
+  $('prog').style.width=(done/FILL.length*100)+'%';
+  $('pill').textContent=`กรอกแล้ว ${done}/${FILL.length}`;
+  if(done!=lastDone&&lastDone>=0)bump($('pill'));
+  lastDone=done;
+  save();
+}
+f.addEventListener('input',upd);
+f.addEventListener('submit',e=>e.preventDefault());
+const ro=new ResizeObserver(fit);ro.observe($('paper'));
+
+const tabs=[$('tab-s'),$('tab-p')];
+function tab(i){
+  tabs.forEach((b,j)=>b.setAttribute('aria-selected',String(i==j)));
+  $('segi').style.transform=`translateX(${i*100}%)`;
+  G.forEach(([g],j)=>{$('ct-'+g).hidden=i!=j});
+}
+tabs.forEach((b,i)=>{b.onclick=()=>tab(i);b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){tab(1-i);tabs[1-i].focus()}}});
+
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.btn');if(!b||RM)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+  s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  b.appendChild(s);setTimeout(()=>s.remove(),650);
+});
+
+let tmr,undo=null;
+function say(t,canUndo){
+  const el=$('toast');$('tt').textContent=t;$('un').hidden=!canUndo;el.hidden=false;
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  clearTimeout(tmr);tmr=setTimeout(()=>{el.hidden=true},canUndo?6000:2600);
+}
+$('un').onclick=()=>{if(undo){load(undo);undo=null;upd();say('กู้ข้อมูลคืนแล้ว')}};
+
+$('cp').onclick=async()=>{
+  const t=text(counts());
+  try{await navigator.clipboard.writeText(t);say('คัดลอกแล้ว วางในไลน์ได้เลย')}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    ta.remove();say(ok?'คัดลอกแล้ว วางในไลน์ได้เลย':'คัดลอกไม่ได้ ลองใช้ปุ่มบันทึกรูปแทน');
+  }
+};
+
+let blob=null,url=null;
+const fname=()=>`DCIRs_${v('dist')||'รายงาน'}_${v('iDate')||today()}.png`;
+$('im').onclick=async()=>{
+  try{
+    try{await Promise.all(['15px Sarabun','700 15px Sarabun','700 17px Sarabun'].map(s=>document.fonts.load(s)))}catch(e){}
+    const cv=draw(counts());
+    blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+    $('ovi').src=url;
+    const file=new File([blob],fname(),{type:'image/png'});
+    $('shb').hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));
+    $('ov').hidden=false;$('dlb').focus();
+  }catch(e){say('สร้างรูปไม่สำเร็จ ใช้ปุ่มคัดลอกข้อความแทน')}
+};
+$('dlb').onclick=()=>{if(!url)return;const a=document.createElement('a');a.href=url;a.download=fname();document.body.appendChild(a);a.click();a.remove();say('บันทึกรูปแล้ว')};
+$('shb').onclick=async()=>{try{await navigator.share({files:[new File([blob],fname(),{type:'image/png'})],title:'รายงาน DCIRs'})}catch(e){}};
+const closeOv=()=>{$('ov').hidden=true};
+$('ovc').onclick=closeOv;
+$('ov').onclick=e=>{if(e.target===$('ov'))closeOv()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('ov').hidden)closeOv()});
+
+$('prb').onclick=()=>{$('pr').innerHTML='<div class="sheet">'+sheet(counts())+'</div>';window.print()};
+
+let armed=false,at;
+$('clr').onclick=()=>{
+  if(!armed){armed=true;$('clr').textContent='กดอีกครั้งเพื่อยืนยันล้างฟอร์ม';at=setTimeout(()=>{armed=false;$('clr').textContent='ล้างฟอร์ม (เก็บชื่อผู้รายงานไว้)'},3000);return}
+  clearTimeout(at);armed=false;$('clr').textContent='ล้างฟอร์ม (เก็บชื่อผู้รายงานไว้)';
+  undo=state();const keep={};for(const k of KEEP)keep[k]=undo[k];
+  load(keep);upd();tab(0);window.scrollTo({top:0,behavior:RM?'auto':'smooth'});say('ล้างฟอร์มแล้ว',true);
+};
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+load(saved||{});upd();fit();
+}
+</script>
+</body>
+</html>
